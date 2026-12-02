@@ -1,0 +1,55 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Filtros</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="flex flex-col gap-4 pt-2">
+      <fieldset>
+        <legend class="mb-1 font-medium">Categorías</legend>
+        <div class="grid grid-cols-2 md:grid-cols-1">
+          @for (category of categories(); track category.id) {
+            <mat-checkbox
+              [checked]="selectedCategoryIds().includes(category.id)"
+              (change)="toggleCategory(category.id, $event.checked)"
+            >
+              {{ category.name }}
+            </mat-checkbox>
+          }
+        </div>
+      </fieldset>
+
+      <mat-divider />
+
+      <fieldset>
+        <legend class="mb-1 font-medium">Rango de precio</legend>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full">
+            <mat-label>Desde</mat-label>
+            <span matTextPrefix>S/&nbsp;</span>
+            <input matInput type="number" min="0" [(ngModel)]="minPrice" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full">
+            <mat-label>Hasta</mat-label>
+            <span matTextPrefix>S/&nbsp;</span>
+            <input matInput type="number" min="0" [(ngModel)]="maxPrice" />
+          </mat-form-field>
+        </div>
+
+        @if (invalidPriceRange()) {
+          <p class="mt-1 text-sm text-red-600">Introduce un rango de precio válido.</p>
+        }
+      </fieldset>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <div class="flex w-full flex-col gap-2">
+      <button matButton="filled" class="w-full" [disabled]="invalidPriceRange()" (click)="applyFilters()">
+        Aplicar filtros
+      </button>
+      <button matButton="outlined" class="w-full" (click)="clearFilters()">Limpiar filtros</button>
+    </div>
+  </mat-card-actions>
+</mat-card>

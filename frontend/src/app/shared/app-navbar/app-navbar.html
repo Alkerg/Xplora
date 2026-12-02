@@ -1,0 +1,11 @@
+<mat-toolbar>
+  <span routerLink="/" class="cursor-pointer font-bold text-white hover:text-blue-100">Xplora</span>
+
+  <span class="example-spacer"></span>
+
+  @if (userService.isAuthenticated()) {
+    <span class="mr-4 text-sm text-white">{{ userService.currentUser()?.email }}</span>
+    <button matButton class="text-white" (click)="logout()">Cerrar sesión</button>
+  }
+
+</mat-toolbar>

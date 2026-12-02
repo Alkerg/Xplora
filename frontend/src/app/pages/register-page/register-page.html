@@ -1,0 +1,26 @@
+<app-navbar></app-navbar>
+
+<main class="flex flex-1 items-center justify-center p-4">
+    <form formGroup="loginForm" (ngSubmit)="onSubmit()"
+        class="flex w-full max-w-md flex-col gap-4 rounded-lg bg-white p-8 shadow-md">
+
+        <h2 class="mb-2 text-center text-2xl font-semibold">Registro</h2>
+
+        <div class="flex flex-col gap-1">
+            <label for="email" class="text-sm text-gray-700">Correo electrónico</label>
+            <input required type="email"
+                class="rounded-md border border-gray-300 px-3 py-2">
+        </div>
+
+        <div class="flex flex-col gap-1">
+            <label for="password" class="text-sm text-gray-700">Contraseña</label>
+            <input required type="password"
+                class="rounded-md border border-gray-300 px-3 py-2">
+        </div>
+
+        <button type="submit"
+            class="mt-2 w-full cursor-pointer rounded-md bg-blue-600 py-3 text-white transition-colors hover:bg-blue-700">
+            Iniciar Sesión
+        </button>
+    </form>
+</main>
